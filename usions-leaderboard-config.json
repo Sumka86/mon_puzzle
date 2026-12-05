@@ -1,0 +1,9 @@
+{
+  "leaderboard": {
+    "enabled": true,
+    "order": "desc",
+    "mode": "best",
+    "metric": "level",
+    "max_score": 100
+  }
+}

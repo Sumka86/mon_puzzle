@@ -25,3 +25,10 @@
 
 ## v1.5 — Нэгдсэн автомат хүндрэл
 Горим сонгох цэс, setMode болон mode төлөвийг хасав. 100 үеийн нэг ижил өгөгдөлтэй аялал. Эхний шагай 4, хорол 4 хос, авдрын код 4 оронтой; эвлүүлгийн бодит хамгийн бага нүүдэл 7–26 бөгөөд үе ахих тусам буурахгүй. Лабиринтын нэмэлт богино гарцыг хасав. Ахисан тооны оньсонд дүрмийг шууд харуулахгүй, үнэгүй ерөнхий чиглүүлэгтэй. Өмнөх easy/normal/master сэжүүрийн эрх тухайн үе, оньсонд хүчинтэй хэвээр. Төлбөр заавал шаардахгүй, үнийг болон зөвшөөрлийг хэвээр хадгалсан. Өмнөх дууссан оньс, оршил, үүлэн хадгалалт хэвээр; дуусаагүй сорилтын өгөгдөл өөрчлөгдөнө.
+
+## v2.1 — Usions Leaderboard / Mobile
+- No Redis, MongoDB or Vercel environment variables. Import the repository with its existing vercel.json. Payment relay remains unchanged.
+- In the existing Usions service enable leaderboard if not already enabled. Recommended first-publish config: {"enabled":true,"order":"desc","mode":"best","metric":"level","max_score":100}. Existing metric cannot be assumed changeable on republish. See supplied SDK reference. Vercel itself does not configure Usions service records.
+- Inside Usions, SDK submits highest reached (next unfinished) level on restored save and progress changes; replay does not lower rank. Level 100 is the cap. Metadata contains keys/completed/room/world/finished, displayed only where returned. Same-level metadata refresh is not guaranteed by best-mode; the board is not live presence or GPS. No fake records. Global/Friends, own rank, retry, profile link and 15s refresh. Outside Usions solo play remains available.
+- No new service registration or deployment performed. Verify two real accounts, score acknowledgment and Game Center on the existing service. Client-side scores are not anti-cheat verified; no prizes.
+- Mobile UI and payment implementation inherited from v2.0. No secrets from the supplied skill copied.
