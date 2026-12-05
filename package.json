@@ -1,0 +1,1 @@
+{"name":"nuutsyn-ereld","version":"1.5.0","private":true,"engines":{"node":"22.x"},"scripts":{"test":"node test-puzzles.cjs"}}
